@@ -1,0 +1,110 @@
+=== FRESH RERUN: deep_verification.py ===
+===================================================================
+PART 1: GAIA DR4 EPOCH RV + SCAN ANGLE + DEBLENDING DIAGNOSTICS
+===================================================================
+Epoch astrometry A: 73 transits, t_ast range 147501568522580640.0..316923989575613824.0 d
+Epoch astrometry B: 73 transits, t_ast range 147501568562057408.0..315070155491433728.0 d
+A->B separation: 3.4507" at PA = 154.88 deg (dRA*cosDec=+1.4647", dDec=-3.1244")
+
+Component A radial_velocity_status unique counts:
+  status=288230376151843987 (hex=0x400000000020493): 7 transits
+  status=360287970189771923 (hex=0x500000000020493): 7 transits
+  status=288230376151844050 (hex=0x4000000000204d2): 3 transits
+  status=360287970189771986 (hex=0x5000000000204d2): 3 transits
+  status=360287970189771930 (hex=0x50000000002049a): 2 transits
+  status=360287970189774238 (hex=0x500000000020d9e): 2 transits
+  status=288230376151846302 (hex=0x400000000020d9e): 1 transits
+  status=288230376151843994 (hex=0x40000000002049a): 1 transits
+  Varying bits in radial_velocity_status: [0, 2, 3, 6, 8, 11, 56]
+    bit  0: set in 14/26 transits | mean |AC_sep| set=1.88" vs unset=1.42"
+    bit  2: set in 3/26 transits | mean |AC_sep| set=0.61" vs unset=1.73"
+    bit  3: set in 6/26 transits | mean |AC_sep| set=1.12" vs unset=1.80"
+    bit  6: set in 6/26 transits | mean |AC_sep| set=1.63" vs unset=1.70"
+    bit  8: set in 3/26 transits | mean |AC_sep| set=0.61" vs unset=1.73"
+    bit 11: set in 3/26 transits | mean |AC_sep| set=0.61" vs unset=1.73"
+    bit 56: set in 14/26 transits | mean |AC_sep| set=1.26" vs unset=2.23"
+
+Component B radial_velocity_status unique counts:
+  status=378302368699253970 (hex=0x5400000000204d2): 8 transits
+  status=306244774661325978 (hex=0x44000000002049a): 6 transits
+  status=306244774661325971 (hex=0x440000000020493): 4 transits
+  status=306244774661326034 (hex=0x4400000000204d2): 3 transits
+  status=378302368699253907 (hex=0x540000000020493): 3 transits
+  status=378302368699253914 (hex=0x54000000002049a): 3 transits
+  Varying bits in radial_velocity_status: [0, 3, 6, 56]
+    bit  0: set in 7/27 transits | mean |AC_sep| set=1.98" vs unset=1.57"
+    bit  3: set in 9/27 transits | mean |AC_sep| set=1.69" vs unset=1.66"
+    bit  6: set in 11/27 transits | mean |AC_sep| set=1.47" vs unset=1.82"
+    bit 56: set in 14/27 transits | mean |AC_sep| set=1.23" vs unset=2.20"
+  >>> DEBLENDING CANDIDATE BIT 56: A has 14/26, B has 14/27!
+
+===================================================================
+PART 2: SENSITIVITY OF gamma_A AND gamma_B TO DEBLENDING & MODELING
+===================================================================
+A (all 26, K_out free):       gamma_A=38.011+/-0.501, K_out=2.843+/-0.790, chi2=29.44/19
+A (all 26, K_out=4.13 fixed): gamma_A=37.544+/-0.476, chi2=33.01/20
+
+Clean AC-separation (>1.8") transits: A=10/26, B=11/27
+A (|AC|>1.8", n=10): gamma_A=36.697+/-1.232, K_out=1.908+/-1.758, chi2=3.87/3
+A (|AC|<=1.8", n=16): gamma_A=39.101+/-1.403, K_out=2.639+/-1.050, chi2=15.09/9
+B (all 27):                   gamma_B=34.216+/-0.271, K=5.527+/-0.776, chi2=17.82/21
+B (all 27, fixed astro orb):  gamma_B=34.203+/-0.264, K=5.363+/-0.505, w=9.2 deg, chi2=18.13/24
+B (|AC|>1.8", n=11): gamma_B=34.087+/-0.422, K=5.586+/-0.826, chi2=4.81/8
+B (|AC|<=1.8", n=16): gamma_B=34.269+/-0.346, K=5.250+/-0.649, chi2=13.11/13
+
+===================================================================
+PART 3: ESCAPE SPEED, VELOCITY BUDGET & MONTE CARLO UNCERTAINTIES
+===================================================================
+Ricardo plug-in check: d=131.37 pc, r_proj=453.23 AU, dv_tan=2.1642 km/s, v_esc_proj=3.1227 km/s, sqrt(v_esc^2-dv_tan^2)=2.2511 km/s
+Orbital-corrected MC (N=200000):
+  plx_sys    = 7.6049 +/- 0.0072 mas (d = 131.49 +/- 0.12 pc)
+  r_proj     = 453.75 +/- 1.27 AU
+  M_tot      = 2.501 +0.079/-0.073 M_sun
+  dv_tan     = 2.2144 +/- 0.0231 km/s
+  v_esc_proj = 3.1272 +/- 0.0477 km/s
+  |dvr|_max(z=0) = 2.2082 +/- 0.0721 km/s
+  Even if dvr = 0: r_3D,max = 905.1 +/- 33.5 AU -> |z|_max = 783.2 +/- 38.8 AU (1.73 * r_proj)
+
+With Gaia DR4 2-Keplerian dvr = +3.794 +/- 0.570 km/s:
+  v_3D = 4.395 +/- 0.490 km/s
+  v_3D - v_esc_proj = +1.267 +/- 0.492 km/s
+  P(v_3D < v_esc_proj | z=0)             = 0.30%
+  P(v_tan < v_esc(r) | isotropic, dvr=0) = 86.47%
+  P(v_3D < v_esc(r)  | isotropic, +RV)   = 0.10%
+
+Bounded Sensitivity Table: |dvr|_max (km/s) vs unknown LOS separation z:
+  z/r_proj = 0.00 (z=   0.0 AU, r_3D= 453.8 AU): v_esc=3.127 km/s -> |dvr|_max=2.208 km/s
+  z/r_proj = 0.50 (z= 226.9 AU, r_3D= 507.3 AU): v_esc=2.957 km/s -> |dvr|_max=1.960 km/s
+  z/r_proj = 1.00 (z= 453.8 AU, r_3D= 641.7 AU): v_esc=2.630 km/s -> |dvr|_max=1.418 km/s
+  z/r_proj = 1.50 (z= 680.6 AU, r_3D= 818.0 AU): v_esc=2.329 km/s -> |dvr|_max=0.722 km/s
+  z/r_proj = 1.72 (z= 780.5 AU, r_3D= 902.8 AU): v_esc=2.217 km/s -> |dvr|_max=0.107 km/s
+
+=== FRESH RERUN: deblending_and_astrometry.py ===
+=== BIT 56 DEBLENDING DIAGNOSTIC FOR COMPONENT A ===
+2-Keplerian all 26 epochs: gamma_A = 38.011 +/- 0.501, K_out = 2.843 +/- 0.790, chi2 = 29.44/19
+  Unblended transits (bit56=0, n=12): weighted mean resid = -0.500 +/- 0.420 km/s, RMS = 1.909 km/s
+  Deblended transits (bit56=1, n=14):    weighted mean resid = +0.339 +/- 0.346 km/s, RMS = 1.898 km/s
+  Deblended - Unblended offset = +0.839 +/- 0.544 km/s
+  Fit on UNBLENDED ONLY (n=12, 3 params): gamma_A = 37.376 +/- 0.527, K_in = 12.20, K_out = 1.73 +/- 1.09, chi2=13.35/9
+  Fit on DEBLENDED ONLY (n=14, 3 params): gamma_A = 38.392 +/- 0.462, K_in = 11.21, K_out = 2.94 +/- 0.78, chi2=11.95/11
+
+=== BIT 56 DEBLENDING DIAGNOSTIC FOR COMPONENT B ===
+  Fit on UNBLENDED ONLY (n=13, 3 params): gamma_B = 34.154 +/- 0.399, K = 5.18 +/- 0.75, chi2=4.07/10
+  Fit on DEBLENDED ONLY (n=14, 3 params):    gamma_B = 34.392 +/- 0.444, K = 5.61 +/- 0.82, chi2=13.42/11
+  Unblended-only Delta_gamma (A - B) = +3.222 +/- 0.661 km/s
+  Deblended-only Delta_gamma (A - B) = +3.999 +/- 0.640 km/s
+ ** On entry to DLASCL parameter number  4 had an illegal value
+ ** On entry to DLASCL parameter number  4 had an illegal value
+Traceback (most recent call last):
+  File "/working_dir/c_4508b5d1c0304f1b/work/fresh_rerun/work/scripts/deblending_and_astrometry.py", line 138, in <module>
+    beta = np.linalg.lstsq(X_sa.T @ W @ X_sa, X_sa.T @ W @ residA_all, rcond=None)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/spark/local/lib/python3.11/dist-packages/numpy/linalg/_linalg.py", line 2565, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/spark/local/lib/python3.11/dist-packages/numpy/linalg/_linalg.py", line 116, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares
+
+=== FRESH RERUN: make_figures.py ===
+Generated all 3 figures successfully!

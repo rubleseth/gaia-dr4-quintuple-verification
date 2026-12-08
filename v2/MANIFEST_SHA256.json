@@ -1,0 +1,89 @@
+{
+  "package": "Gaia DR4 Candidate Quintuple SDSS J023012.18-010106.8 \u2014 Reconciled Verification Package (v2)",
+  "generated_utc": "2026-12-08",
+  "pinned_repository": {
+    "url": "https://github.com/rpinho/planet-hunt/tree/gaia-dr4-wave3-quintuple/gaia_dr4/wave3_quintuple",
+    "branch": "gaia-dr4-wave3-quintuple",
+    "commit_sha": "84d3c23e1baac8a6e63ca0ad5d46ed86bfe03420"
+  },
+  "gaia_release": {
+    "name": "ESA Gaia DR4",
+    "release_date": "2026-12-02",
+    "ref_epoch": "J2017.5 (T_ref = 2739.375 TCB days since J2010.0)",
+    "solution_ids": {
+      "gaia_source": 1636464728270176263,
+      "nss_two_body_orbit": 4329405996008423489,
+      "nss_multiple_orbits": 4329405996008407073,
+      "nss_masses": 4329405996008407073,
+      "all_source_rvs": 1636464728270176265,
+      "rvs_epoch_parameters_single": 5950666653799792689
+    }
+  },
+  "environment": {
+    "python": "3.11.2",
+    "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.1"
+  },
+  "datalink_and_tap_queries": {
+    "tap_endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "datalink_rvs_single": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+2499706292378631040,Gaia+DR4+2499706288084200832&RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_SINGLE&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=csv",
+    "datalink_astrometry_A": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+2499706292378631040&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=csv",
+    "datalink_astrometry_B": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+2499706288084200832&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=csv",
+    "official_rvs_status_schema": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_parameters_single.html"
+  },
+  "files": [
+    {
+      "filename": "gaia_EPOCH_RVS_SINGLE_DATAMODEL_GAIA.bin",
+      "bytes": 18393,
+      "sha256": "0b31d28f9e1f12fcfc887af01b00390e059797bc248f717c16b049d71eb9ec97"
+    },
+    {
+      "filename": "gaia_EPOCH_ASTROMETRY_A.bin",
+      "bytes": 149538,
+      "sha256": "624e8c1d075839d08d0ee11443d264b8b97ab9e5bcd45c344e5dd8504bb6c274"
+    },
+    {
+      "filename": "gaia_EPOCH_ASTROMETRY_B.bin",
+      "bytes": 148930,
+      "sha256": "62b33085d544c4982995c6ef80b19caca61b9ebc880e466c7de5b21326e6c87d"
+    },
+    {
+      "filename": "gaia_live_query.json",
+      "bytes": 63053,
+      "sha256": "ce0fd73fa372342765dcdd9309f2bbdeaca63d9d41d2aacf3446b3808c841600"
+    },
+    {
+      "filename": "twomass_exact_errors.csv",
+      "bytes": 292,
+      "sha256": "5bd8c6261f274b1a490f14555d8ce019b3c84df3e7ff5eabbeef8777fae42610"
+    },
+    {
+      "filename": "fetch_gaia_dr4_inputs.py",
+      "bytes": 3496,
+      "sha256": "b4545014246ae3b95443a599fd6fabfc69cfdc982640cf2027a28d9643c21d36"
+    },
+    {
+      "filename": "reconciled_verification_v2.py",
+      "bytes": 24986,
+      "sha256": "da3f5cbec43a1ec37cf7244e4104f336cd627747e0e5c9634c3a740318cb54fe"
+    },
+    {
+      "filename": "make_figures_v2.py",
+      "bytes": 9026,
+      "sha256": "cee3554ff854380f6e4e6d96338d564235b0764a573b30e3b358927ac773507f"
+    },
+    {
+      "filename": "fresh_rerun_original_scripts.log",
+      "bytes": 7020,
+      "sha256": "ea14fd0e58f19378bab0a809bc80de8a49c8101190366f9db0544ef40440dd69"
+    },
+    {
+      "filename": "fresh_rerun_v2_stdout.log",
+      "bytes": 5675,
+      "sha256": "53015fda8beb5228e554cffef5cbd41f6e5274f5af5a6aa61b277bb769659178"
+    }
+  ]
+}

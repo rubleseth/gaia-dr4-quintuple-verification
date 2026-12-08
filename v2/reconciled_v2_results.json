@@ -1,0 +1,102 @@
+{
+  "point_sum_M_tot": 2.4906628100000003,
+  "mc_median_M_tot": 2.5009015813465147,
+  "sep_arcsec": 3.4507338775441387,
+  "pa_AB_deg": 154.88314989237972,
+  "plx_sys": 7.604871752075585,
+  "e_plx_sys": 0.007188502469961574,
+  "dv_tan_med": 2.2144263798113117,
+  "dv_tan_std": 0.023111090720519468,
+  "v_esc_proj_med": 3.1271870701711997,
+  "v_esc_proj_std": 0.04772624532609857,
+  "dvr_max_z0_med": 2.2082340627340775,
+  "dvr_max_z0_std": 0.0720565670376683,
+  "residual_offset_bit56": {
+    "value": 0.8393978077900681,
+    "err": 0.5442816520388869
+  },
+  "subset_gammaA_offset_bit56": {
+    "value": 1.0152931692604241,
+    "err": 0.701035376476969
+  },
+  "mc_scenarios": [
+    {
+      "scenario": "All epochs (26/27), stat only",
+      "delta_gamma": 3.7943772979042762,
+      "e_delta_gamma": 0.5697240776272247,
+      "v3d_med": 4.3933475419385655,
+      "v3d_std": 0.4892005603669806,
+      "f_bound_z0": 0.00303,
+      "f_bound_iso": 0.001005
+    },
+    {
+      "scenario": "All epochs + 0.5 km/s differential sys floor on dG",
+      "delta_gamma": 3.7943772979042762,
+      "e_delta_gamma": 0.758014198170583,
+      "v3d_med": 4.394557109832784,
+      "v3d_std": 0.6460350441478441,
+      "f_bound_z0": 0.01787,
+      "f_bound_iso": 0.007375
+    },
+    {
+      "scenario": "All epochs + 0.5 km/s per-star sys floor (0.707 on dG)",
+      "delta_gamma": 3.7943772979042762,
+      "e_delta_gamma": 0.9080669163823732,
+      "v3d_med": 4.392342859613155,
+      "v3d_std": 0.7706444641697127,
+      "f_bound_z0": 0.040215,
+      "f_bound_iso": 0.018715
+    },
+    {
+      "scenario": "bit56=0 (12/13), fixed shape (v1)",
+      "delta_gamma": 3.222105023672164,
+      "e_delta_gamma": 0.6612032114818981,
+      "v3d_med": 3.9099434226425256,
+      "v3d_std": 0.5378678320520427,
+      "f_bound_z0": 0.06427,
+      "f_bound_iso": 0.02718
+    },
+    {
+      "scenario": "bit56=0 (12/13), MC shape-propagated",
+      "delta_gamma": 3.3089063414061712,
+      "e_delta_gamma": 0.7783193495926631,
+      "v3d_med": 3.986759951330222,
+      "v3d_std": 0.6359351674264526,
+      "f_bound_z0": 0.07957,
+      "f_bound_iso": 0.03623
+    },
+    {
+      "scenario": "bit56=0 (12/13), MC shape-prop + 0.5 km/s diff sys",
+      "delta_gamma": 3.3089063414061712,
+      "e_delta_gamma": 0.9250843258591869,
+      "v3d_med": 3.980612030807711,
+      "v3d_std": 0.7515676507619916,
+      "f_bound_z0": 0.11791,
+      "f_bound_iso": 0.059765
+    },
+    {
+      "scenario": "bit56=0 (12/13), completely FREE 7p fit",
+      "delta_gamma": 2.64160411407331,
+      "e_delta_gamma": 1.2337619155752524,
+      "v3d_med": 3.448162771995986,
+      "v3d_std": 0.8812990697074562,
+      "f_bound_z0": 0.362775,
+      "f_bound_iso": 0.226065
+    },
+    {
+      "scenario": "Demonstrably clean (bit56=0, no ambig, |AC|>1.8\", 9/10)",
+      "delta_gamma": 2.6361156231446614,
+      "e_delta_gamma": 0.6774051955239606,
+      "v3d_med": 3.4436268094496687,
+      "v3d_std": 0.5074140827597378,
+      "f_bound_z0": 0.264305,
+      "f_bound_iso": 0.130795
+    }
+  ],
+  "twomass_rel_pm": {
+    "dpmra": -3.468418575554571,
+    "e_dpmra": 7.541667888081798,
+    "dpmdec": 0.4028205239506728,
+    "e_dpmdec": 4.525000732849078
+  }
+}

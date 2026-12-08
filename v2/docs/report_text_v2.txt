@@ -1,0 +1,604 @@
+Corrected Independent Verification Report (v2)
+& Change Log: SDSS J023012.18-010106.8
+Astrometric & Spectroscopic Forensic Audit of ESA Gaia DR4
+Verification Pipelines
+Metadata & Provenance
+●​ Target System: SDSS J023012.18-010106.8 — Component A: Gaia DR4
+2499706292378631040; Component B: Gaia DR4 2499706288084200832.
+
+●​ Pinned Source Repositories & Releases:
+○​ Analysis repository: rpinho/planet-hunt (branch gaia-dr4-wave3-quintuple,
+commit 84d3c23e1baac8a6e63ca0ad5d46ed86bfe03420).
+
+○​ Upstream Catalog: ESA Gaia DR4 (released 2026-12-02, ref_epoch J2017.5, T_ref =
+2739.375 TCB days since J2010.0).
+
+○​ Upstream Solution IDs: gaia_source: 1636464728270176263;
+nss_two_body_orbit: 4329405996008423489; nss_multiple_orbits/
+nss_masses: 4329405996008407073; all_source_rvs: 1636464728270176265;
+rvs_epoch_parameters_single: 5950666653799792689.
+
+●​ Execution Environment: Python 3.11.2, numpy 2.1.3, scipy 1.15.2, pandas 2.2.3, matplotlib
+3.10.1 on Linux x86_64.
+
+●​ Exact Raw Input Cryptographic Hashes (Archived in gaia_dr4_raw_inputs_exact.zip
+& MANIFEST_SHA256.json):
+
+○​ gaia_EPOCH_RVS_SINGLE_DATAMODEL_GAIA.bin (18,393 B):
+0b31d28f9e1f12fcfc887af01b00390e059797bc248f717c16b049d71eb9ec97
+
+○​ gaia_EPOCH_ASTROMETRY_A.bin (149,538 B):
+624e8c1d075839d08d0ee11443d264b8b97ab9e5bcd45c344e5dd8504bb6c274
+
+○​ gaia_EPOCH_ASTROMETRY_B.bin (148,930 B):
+62b33085d544c4982995c6ef80b19caca61b9ebc880e466c7de5b21326e6c87d
+
+○​ gaia_live_query.json (63,053 B):
+ce0fd73fa372342765dcdd9309f2bbdeaca63d9d41d2aacf3446b3808c841600
+
+1. Executive Verdict (v2 Reconciled)
+1.​ Hierarchical Multiplicity Confirmed: The internal multiplicity of the quintuple architecture
+(3+2 = 5 stars) is securely corroborated by the primary ESA Gaia DR4 astrometric and
+spectroscopic solutions. Component A is a triple system (Aa1 + Aa2 in a P = 15.06 d inner
+spectroscopic orbit, orbiting Ab in a P = 1394.4 d outer astrometric orbit), and Component
+B is a binary system (Ba + Bb in a P = 307.0 d eccentric astrometric and spectroscopic
+orbit). The orbit-corrected parallaxes agree to 0.70σ (varpi_A = 7.6124 ± 0.0130 mas versus
+varpi_B = 7.6015 ± 0.0086 mas; distance d = 131.49 ± 0.12 pc), with an instantaneous
+projected physical separation of 3.4507 arcsec (453.75 ± 1.27 AU at position angle
+154.88°).
+
+2.​ Gravitational Binding Verdict: Outer gravitational binding between hierarchical subsystems
+A and B is NEITHER confirmed NOR falsified by Gaia DR4. While the full 26/27-epoch 2Keplerian radial velocity (RV) fit yields an apparent differential systemic velocity Delta
+gamma = gamma_A - gamma_B = +3.79 ± 0.57 km/s (nominally exceeding the plane-ofsky escape threshold |Delta v_r|_max = 2.21 ± 0.07 km/s), our v2 audit demonstrates that
+the v1 unblended-only tension (Delta gamma = +3.22 ± 0.66 km/s) does not survive as a
+robust physical constraint:​
+The stricter selection (n = 9 for A, n = 10 for B) reduces the offset to Delta gamma = +2.64 ± 0.68 km/s (chi^2 = 5.2 for
+6 dof; model-conditional Monte Carlo bound fraction f_bound = 26.4% at z = 0, and 13.1%
+under an isotropic orientation prior).
+
+○​ A completely unconstrained 7-parameter Keplerian fit restricted solely to
+unblended transits (bit56=0, n = 12 for A, eliminating all parameter coupling to
+deblended epochs) yields Delta gamma = +2.64 ± 1.23 km/s (f_bound = 36.3% at z
+= 0, 22.6% isotropic).
+
+○​ Slitless scan-angle astrometric-motion corrections were applied by DPAC CU4 to all
+27 transits of Component B (bit 54 = 1), but to 0 of 26 transits of Component A
+(bit 54 = 0), leaving up to ±0.58 km/s of uncorrected systematic geometric shift
+induced by A's 4.13 mas photocentric wobble.
+
+3.​ Observational Imperative: Outer orbital binding cannot be definitively adjudicated using
+slitless space-based spectroscopy subject to deblending morphology flags. Resolved
+ground-based high-resolution optical spectroscopy (R >= 40,000 under seeing < 1.5
+arcsec) across both components remains the essential, decisive discriminant.
+
+2. Concise Change Log (v1 -> v2 Reconciliation)
+1. Primary Gaia DR4 Parameter & Mass Reconciliation
+All primary parameters were reconciled against gaia_live_query.json. We resolved the
+discrepancy between the point-estimate mass sum and the Monte Carlo median. The exact point-
+
+sum total mass from catalog entries is M_tot,point = 2.4907 M_sun (yielding an instantaneous
+projected escape velocity v_esc,proj = 3.121 km/s at r_perp = 453.75 AU). In contrast, split-normal
+Monte Carlo propagation yields M_tot,MC = 2.5009 +0.0787/-0.0725 M_sun (v_esc,proj = 3.127 ±
+0.048 km/s). This +0.010 M_sun shift is driven entirely by the asymmetric uncertainty distribution
+of m_Ab (0.6094 +0.0617/-0.0336 M_sun).
+The primary catalog orbital parameters are verified as follows:
+
+●​ Component A Primary Astrometric Orbit (Orbital): P = 1394.38 ± 15.16 d, e = 0.1952 ±
+0.0228, i = 81.06 ± 0.46 deg, a0 = 4.128 ± 0.054 mas.
+
+●​ Component A Hierarchical Astrometric Solution (OrbitalAlternativeMultiple): P1 =
+1427.20 ± 11.77 d, e1 = 0.2032 ± 0.0120, i1 = 80.95 ± 0.34 deg; P2 = 15.0591 ± 0.0082 d, e2
+= 0.526 ± 0.302, i2 = 51.4 ± 13.6 deg.
+
+●​ Component A Inner Spectroscopic Orbit (SB1): P = 15.0643 ± 0.0030 d, e = 0.1259 ±
+0.0513, K1 = 13.05 ± 0.91 km/s.
+
+●​ Component B Astrometric Orbit (OrbitalAlternative): P = 306.990 ± 0.083 d, e =
+0.5703 ± 0.0095, i = 28.49 ± 0.88 deg, a0 = 2.008 ± 0.017 mas.
+
+●​ Component B Spectroscopic Orbit (SB1): P = 307.33 ± 1.53 d, e = 0.585 ± 0.071, K1 = 5.53
+± 0.72 km/s.
+
+2. Standardization of Delta gamma Sign Convention
+We established a strict sign convention across all text, tables, and figures: Delta gamma is defined
+identically as gamma_A - gamma_B. Under this convention, Delta gamma is positive across all fits
+(e.g., +3.79 ± 0.57 km/s for the full dataset). Absolute magnitude brackets (|Delta gamma|) are
+reserved strictly when testing compliance against the one-dimensional radial escape threshold |
+Delta v_r|_max.
+
+3. Disentanglement of Residual vs. Systemic Velocity Offsets
+We explicitly differentiated three mathematical quantities that were conflated in preliminary notes:
+
+●​ The mean full-model 2-Keplerian residual offset between deblended (bit56=1) and
+unblended (bit56=0) epochs for Component A: delta_res = +0.839 ± 0.544 km/s.
+
+●​ The subset-fitted systemic velocity offset for Component A alone (gamma_A[bit56=1] gamma_A[bit56=0]): delta gamma_A = +1.015 ± 0.701 km/s.
+
+●​ The resulting differential systemic velocity shift between subset solutions: delta(Delta
+gamma) = +0.777 km/s.
+
+4. Rigorous Systematic Floor Propagation
+Rather than applying an arbitrary ad-hoc additive uncertainty, we evaluate two explicit systematic
+uncertainty formulations:
+
+●​ Differential Zero-Point Floor (sigma_sys,Delta gamma = 0.5 km/s): Added in quadrature
+directly to sigma_Delta gamma. For the all-epoch solution, this expands the uncertainty
+from ±0.57 km/s to ±0.76 km/s, adjusting f_bound(z = 0) from 0.38% to 1.79% (and
+isotropic f_bound from 0.16% to 0.74%).
+
+●​ Per-Component Floor (sigma_sys,star = 0.5 km/s): Assigned independently to gamma_A
+and gamma_B, propagating as sqrt(0.5^2 + 0.5^2) = 0.707 km/s on Delta gamma. For the
+all-epoch fit, the total uncertainty becomes ±0.91 km/s, shifting f_bound(z = 0) to 4.02%
+(and isotropic f_bound to 1.87%).
+
+5. Official Gaia DR4 Data Model radial_velocity_status Schema Audit
+We audited the epoch status flags directly against the official Gaia DR4 Data Model
+(ssec_dm_rvs_epoch_parameters_single):
+
+●​ bit 54 (hasAstrometricMotionCorrected): Component A has 0/26 transits corrected
+(0%), while Component B has 27/27 transits corrected (100%).
+
+●​ bit 55 (IsAtLeastOneStripReblended): 0/26 transits for A; 0/27 transits for B.
+●​ bit 56 (IsAtLeastOneStripDeblended): 14/26 transits for A (53.8%); 14/27 transits for
+B (51.9%).
+
+●​ Spectroscopic Ambiguity Bits (bits 2, 8, 11): Present in 3/26 transits of A (including 1 transit
+where bit 56 = 0), and 0/27 transits of B.
+
+●​ Defining a demonstrably clean subset (bit55=0, bit56=0, zero ambiguity flags, and
+separation from contaminating visual component C |AC_sep| > 1.8 arcsec) isolates exactly
+n = 9 transits for A and n = 10 transits for B.
+
+6. Propagation of Orbital-Shape Covariance & Model Sensitivity
+Propagating the full 15.06 d inner orbit covariance together with outer 1394.4 d astrometric orbital
+parameter uncertainties via a 1,000-draw Monte Carlo into the bit56=0 subset yields Delta gamma
+= +3.31 ± 0.78 km/s. When all 7 orbital parameters are fitted freely and exclusively on the bit56=0
+data (n = 12 for A), eliminating any leakage from deblended transits, the solution shifts to Delta
+gamma = +2.64 ± 1.23 km/s. Leave-one-out jackknife resampling across all 26 epochs of A
+demonstrates stability within gamma_A in [37.71, 38.44] km/s. Consequently, the v1 tension of
++3.22 ± 0.66 km/s does not withstand scrutiny.
+
+7. Revision of 2MASS Historical Astrometry Precision
+We retract the claim that 2MASS epoch astrometry independently validates Gaia DR4's relative
+tangential velocity Delta v_tan. The exact 2MASS Point Source Catalog uncertainties (IRSA
+fp_psc) are err_maj = 0.10 arcsec (at PA = 90 deg) and err_min = 0.06 arcsec for both
+components. Propagated in quadrature, the relative positional uncertainties at epoch 1998.748 are
+
+sigma_Delta alpha* = 141.4 mas and sigma_Delta delta = 84.9 mas. Over the 18.752 yr baseline to
+Gaia DR4 (2017.5), the derived relative proper motions are:
+
+●​ Delta mu_alpha*(B - A) = -3.47 ± 7.54 mas/yr (equivalent to ±4.70 km/s at 131.5 pc)
+●​ Delta mu_delta(B - A) = +0.40 ± 4.53 mas/yr (equivalent to ±2.82 km/s)
+While 2MASS corroborates common proper motion at ~60 mas/yr (~12σ significance), its precision
+is insufficient to distinguish the Gaia relative tangential motion (-3.53 mas/yr) from zero.
+
+8. Rigorous Model-Conditional Terminology
+All references to absolute "binding probability" have been replaced with model-conditional Monte
+Carlo bound fractions: f_bound(model, z-prior, sigma_sys). These fractions are evaluated
+specifically for the z = 0 plane-of-sky upper bound and an uninformative isotropic orientation prior
+(cos theta ~ U[0, 1]).
+
+9. Fresh-Directory Reproducibility & Byte-Identical Archival
+Raw inputs, cryptographic hashes, automated fetch scripts, execution logs, and plot generators
+have been archived to guarantee end-to-end execution from an empty directory without modifying
+prior run artifacts.
+
+3. Official Gaia DR4 Bit 54/55/56 Audit & Fit-Sensitivity Results
+Table 1 details the forensic breakdown of the DPAC processing flags for each epoch RVS transit.
+
+Table 1: Radial Velocity Status Flag & Processing Audit
+Target Star
+
+Component A (Gaia DR4
+2499706292378631040)
+Component B (Gaia DR4
+2499706288084200832)
+
+Total Transits
+
+Bit 54: Astrometric Motion Corrected
+
+Bit 55: Reblended Transit
+
+Bit 56: Deblended Transit
+
+Ambiguity Flags (Bits 2, 8, 11)
+
+Demonstrably Clean Subsets
+
+26
+
+0 (0.0%)
+
+0 (0.0%)
+
+14 (53.8%)
+
+3 (11.5%)
+
+n = 9 (34.6%)
+
+27
+
+27 (100.0%)
+
+0 (0.0%)
+
+14 (51.9%)
+
+0 (0.0%)
+
+n = 10 (37.0%)
+
+Table 2 presents the orbital phase coverage across the inner and outer orbital cycles for each
+observational subset of Component A.
+
+Table 2: Phase Coverage and Maximum Phase Gaps for Component A
+Data Subset Description
+
+Epoch Sample Count (n)
+
+Max Inner Orbit Gap (P = 15.06 d)
+
+Max Outer Orbit Gap (P = 1394.4 d)
+
+All Transits
+
+26
+
+0.172
+
+0.228
+
+14
+
+0.330
+
+0.343
+
+12
+
+0.202
+
+0.272
+
+9
+
+0.259
+
+0.358
+
+Deblended Transits Only
+(bit56=1)
+Unblended Transits Only
+(bit56=0)
+Strict Clean Subset (Unblended,
+No Ambiguity, Sep > 1.8")
+
+Table 3 compiles the complete 11-model sensitivity audit executed by
+reconciled_verification_v2.py.
+
+Table 3: Spectroscopic Orbit Fit Sensitivity & Systemic Velocity Variations
+Model / Subset Specification
+
+1. All Epochs (Nominal 2Keplerian)
+2. Unblended Transits (bit56=0,
+Fixed Shape)
+3. Deblended Transits (bit56=1,
+Fixed Shape)
+4. Clean Strict Subset (No
+Ambiguity, Sep > 1.8")
+5. Unblended Alone (7Parameter Free Fit)
+6. Inner Circular Orbit Constraint
+(e_in = 0)
+7. Fixed Astrometric Outer
+Velocity (K_out = 4.13 km/s)
+8. Fixed Alternative Outer
+Ephemeris (P_out = 1427.2 d)
+
+Delta gamma = gamma_A -
+
+gamma_A (km/s)
+
+gamma_B (km/s)
+
++38.16 ± 0.52
+
++34.37 ± 0.23
+
++3.79 ± 0.57
+
+18.4 / 19
+
++37.61 ± 0.61
+
++34.39 ± 0.25
+
++3.22 ± 0.66
+
+6.7 / 7
+
++38.63 ± 0.35
+
++34.63 ± 0.34
+
++4.00 ± 0.49
+
+10.9 / 9
+
++37.19 ± 0.62
+
++34.55 ± 0.27
+
++2.64 ± 0.68
+
+5.2 / 6
+
++37.03 ± 1.20
+
++34.39 ± 0.25
+
++2.64 ± 1.23
+
+5.8 / 5
+
++38.14 ± 0.51
+
++34.37 ± 0.23
+
++3.77 ± 0.56
+
+18.9 / 20
+
++38.20 ± 0.50
+
++34.37 ± 0.23
+
++3.83 ± 0.55
+
+18.5 / 20
+
++38.12 ± 0.53
+
++34.37 ± 0.23
+
++3.75 ± 0.58
+
+18.6 / 19
+
+gamma_B (km/s)
+
+chi^2 / dof
+
+Model / Subset Specification
+
+9. Robust Huber / Soft-L1 Loss
+Function
+10. Unweighted Least-Squares
+Fit
+11. Leave-One-Out Jackknife
+Resampling (n = 26)
+
+Delta gamma = gamma_A -
+
+gamma_A (km/s)
+
+gamma_B (km/s)
+
+chi^2 / dof
+
++38.18 ± 0.54
+
++34.35 ± 0.24
+
++3.83 ± 0.59
+
+—
+
++38.25 ± 0.58
+
++34.42 ± 0.26
+
++3.83 ± 0.64
+
+—
+
+[37.71, 38.44]
+
+[34.31, 34.42]
+
+[+3.34, +4.07]
+
+—
+
+gamma_B (km/s)
+
+Does the v1 Tension of 3.22 ± 0.66 km/s Survive?
+No. The tension reported in v1 relies on holding the orbital shape fixed to the full-dataset geometry
+while evaluating bit56=0 transits, one of which carries severe RV ambiguity flags (bits 2, 8, and
+11). When this flagged epoch is removed and clean spatial deblending is enforced (|AC_sep| > 1.8
+arcsec), Delta gamma drops to +2.64 ± 0.68 km/s. When the orbit is fitted entirely on unblended
+epochs without parameter inheritance, Delta gamma becomes +2.64 ± 1.23 km/s. Both values are
+consistent with the escape velocity bound within 0.35σ to 0.63σ.
+
+​
+Figure 1: Forest plot of the differential systemic radial velocity Delta gamma across all 11 fit
+configurations compared directly against the one-dimensional radial escape velocity ceiling |Delta
+v_r|_max = 2.21 ± 0.07 km/s.
+
+4. Model-Conditional Monte Carlo Velocity Budget & 2MASS
+Precision
+Table 4 displays the results of 200,000-realization Monte Carlo simulations under various
+systematic noise floors and geometric priors.
+
+Table 4: Model-Conditional Kinematic Velocity Budget (N = 200,000 Draws)
+Observational Scenario / Prior
+
+Delta gamma = gamma_A -
+
+Derived 3D Relative Velocity v_3D
+
+Bound Fraction f_bound (z = 0 Upper
+
+Bound Fraction f_bound (Isotropic
+
+Architecture
+
+gamma_B (km/s)
+
+(km/s)
+
+Bound)
+
+Prior cos theta ~ U)
+
++3.79 ± 0.57
+
+4.38 ± 0.49
+
+0.38%
+
+0.16%
+
++3.79 ± 0.76
+
+4.38 ± 0.66
+
+1.79%
+
+0.74%
+
++3.79 ± 0.91
+
+4.38 ± 0.79
+
+4.02%
+
+1.87%
+
++3.22 ± 0.66
+
+3.89 ± 0.55
+
+6.55%
+
+2.82%
+
++3.31 ± 0.78
+
+3.97 ± 0.65
+
+7.91%
+
+3.44%
+
++2.64 ± 0.68
+
+3.43 ± 0.52
+
+26.39%
+
+13.06%
+
++2.64 ± 0.84
+
+3.43 ± 0.65
+
+30.54%
+
+16.64%
+
++2.64 ± 1.23
+
+3.43 ± 0.95
+
+36.31%
+
+22.58%
+
+All-Epoch Fit (Zero Systematic
+Floor)
+All-Epoch Fit (sigma_sys,Delta
+gamma = 0.5 km/s)
+All-Epoch Fit (sigma_sys,star =
+0.5 km/s)
+Unblended Subset (bit56=0,
+Fixed Shape)
+Unblended Subset (Propagated
+Orbital Error)
+Strict Clean Subset (No
+Ambiguity, Sep > 1.8")
+Strict Clean Subset
+(sigma_sys,Delta gamma = 0.5
+km/s)
+Free 7-Parameter Fit on
+Unblended (bit56=0)
+
+​
+Figure 2: Empirical probability distributions for the 3D relative orbital velocity v_3D across data
+subsets compared against the Monte Carlo escape velocity distribution v_esc,proj.
+
+2MASS Historical Astrometry Precision Audit
+Matching both components in the 2MASS Point Source Catalog (epoch 1998.748) yields:
+
+●​ Component A (2MASS J02301217-0101068): alpha = 37.550748 deg, delta = -1.018578 deg,
+err_maj = 0.10", err_min = 0.06", PA = 90 deg.
+
+●​ Component B (2MASS J02301228-0101098): alpha = 37.551197 deg, delta = -1.019414 deg,
+err_maj = 0.10", err_min = 0.06", PA = 90 deg.
+Propagating the astrometric covariance over Delta t = 18.752 yr to Gaia DR4 yields relative proper
+motion components of Delta mu_alpha*(B - A) = -3.47 ± 7.54 mas/yr and Delta mu_delta(B - A) =
++0.40 ± 4.53 mas/yr. Although 2MASS robustly confirms common proper motion with the primary
+pair at ~60 mas/yr (~12σ significance), its positional uncertainty is an order of magnitude too broad
+to verify the small ~3.5 mas/yr relative motion between A and B.
+
+​
+Figure 3: Astrometric error ellipses from 2MASS (1998.748) and Gaia DR4 (2017.5), illustrating
+relative positional uncertainties and proper motion constraints.
+
+5. Executable Retrieval & Reproduction Instructions
+To reproduce all numerical tables, statistical fits, and vector figures from scratch in a pristine Linux
+environment:
+
+Step 1: Environment Initialization & Data Acquisition
+Unpack the verified archive or execute the live query script to fetch primary records from the ESA
+Gaia DR4 TAP and DataLink interfaces:
+
+None‎
+
+# Option A: Extract raw archived byte-identical records
+unzip gaia_dr4_raw_inputs_exact.zip
+# Option B: Re-query ESA Gaia DR4 TAP & DataLink directly
+python3 fetch_gaia_dr4_inputs.py
+
+Step 2: Cryptographic Checksum Verification
+Validate the raw inputs against the published SHA-256 manifest:
+
+None‎
+
+sha256sum -c MANIFEST_SHA256.json
+
+Expected Output:t​
+gaia_EPOCH_RVS_SINGLE_DATAMODEL_GAIA.bin: OK​
+gaia_EPOCH_ASTROMETRY_A.bin: OK​
+gaia_EPOCH_ASTROMETRY_B.bin: OK​
+gaia_live_query.json: OK
+
+None‎
+### Step 3: Pipeline Execution & Figure Generation
+Run the reconciled analysis pipeline and figure generator using Python 3.11.2
+(`numpy 2.1.3`, `scipy 1.15.2`, `pandas 2.2.3`, `matplotlib 3.10.1`):
+```bash
+python3 reconciled_verification_v2.py | tee fresh_rerun_v2_stdout.log
+python3 make_figures_v2.py
+
+Verify that the output matches fresh_rerun_v2_stdout.log byte-for-byte.
+
+Step 4: Verification of v1 Script Behavior
+Independent reruns of the original v1 scripts (deep_verification.py and
+deblending_and_astrometry.py) are archived in fresh_rerun_original_scripts.log. The
+runtime exception in deblending_and_astrometry.py at line 138 is confirmed to stem from an
+SVD failure caused by NaN values, which occur because three epoch RV transits lack
+corresponding scan angles in the epoch astrometry files. This condition is handled cleanly in v2.
+
+

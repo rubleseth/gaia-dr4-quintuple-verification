@@ -1,0 +1,68 @@
+=== 1. OFFICIAL GAIA DR4 radial_velocity_status BIT AUDIT ===
+Component A (n=26 valid):
+  bit54 (hasAstrometricMotionCorrected): 0/26
+  bit55 (IsAtLeastOneStripReblended):    0/26
+  bit56 (IsAtLeastOneStripDeblended):    14/26
+  ambiguous RV bits (2,5,8,11,20):       3/26 (of which bit56=0: 1)
+  bit56=0 & no ambiguity bits:           11/26
+  demonstrably clean (bit56=0, no ambig, |AC|>1.8"): 9/26
+  missing scan_pa_deg (NaN):             3/26
+Component B (n=27 valid):
+  bit54 (hasAstrometricMotionCorrected): 27/27
+  bit55 (IsAtLeastOneStripReblended):    0/27
+  bit56 (IsAtLeastOneStripDeblended):    14/27
+  ambiguous RV bits (2,5,8,11,20):       0/27 (of which bit56=0: 0)
+  bit56=0 & no ambiguity bits:           13/27
+  demonstrably clean (bit56=0, no ambig, |AC|>1.8"): 10/27
+  missing scan_pa_deg (NaN):             3/27
+
+=== 2. FULL-SAMPLE FITS & PHASE COVERAGE DIAGNOSTICS ===
+A (all 26, 7p): gamma_A = 38.011 +/- 0.501, K_in = 10.99, K_out = 2.84 +/- 0.79, chi2 = 29.44/19
+B (all 27, 6p): gamma_B = 34.216 +/- 0.271, K_B  = 5.53 +/- 0.78, chi2 = 17.82/21
+Delta_gamma (A - B, all epochs) = +3.794 +/- 0.570 km/s
+  Phase gap A all (n=26)                    : inner 15d max_gap=0.172, outer 1394d max_gap=0.228
+  Phase gap A bit56=0 (n=12)                : inner 15d max_gap=0.202, outer 1394d max_gap=0.272
+  Phase gap A bit56=1 (n=14)                : inner 15d max_gap=0.330, outer 1394d max_gap=0.343
+  Phase gap A bit56=0 & no_ambig (n=11)     : inner 15d max_gap=0.202, outer 1394d max_gap=0.272
+  Phase gap A strict clean |AC|>1.8" (n=9)  : inner 15d max_gap=0.259, outer 1394d max_gap=0.358
+
+=== 3. RESIDUAL OFFSET vs. SUBSET-FITTED SYSTEMIC-VELOCITY OFFSET ===
+  Quantity 1 (Full-model residual offset, bit56=1 minus bit56=0): +0.839 +/- 0.544 km/s
+    (bit56=0 weighted mean resid = -0.500 +/- 0.420; bit56=1 = +0.339 +/- 0.346)
+
+=== 4. SENSITIVITY MATRIX & ORBITAL-SHAPE UNCERTAINTY PROPAGATION ===
+  Quantity 2 (Subset-fitted gamma_A offset, bit56=1 minus bit56=0): +1.015 +/- 0.701 km/s
+  Quantity 3 (Subset-fitted Delta_gamma offset, bit56=1 minus bit56=0): +0.777 km/s
+  All epochs (26/27), 7p free K_out (1394.4 d)             | gA= 38.01+/-0.50 | gB= 34.22+/-0.27 | dG=+3.79+/-0.57 | chi2= 29.4/19
+  All epochs (26/27), 1427.2 d OrbAltMult                  | gA= 37.99+/-0.51 | gB= 34.22+/-0.27 | dG=+3.77+/-0.57 | chi2= 29.6/19
+  All epochs (26/27), K_out=4.13 fixed                     | gA= 37.54+/-0.48 | gB= 34.22+/-0.27 | dG=+3.33+/-0.55 | chi2= 33.0/20
+  All epochs (26/27), circular inner (e_in=0)              | gA= 37.81+/-0.46 | gB= 34.22+/-0.27 | dG=+3.60+/-0.53 | chi2= 46.6/21
+  All epochs (26/27), robust soft_l1 loss                  | gA= 38.19+/-0.73 | gB= 34.22+/-0.27 | dG=+3.98+/-0.77 | chi2= 30.6/19
+  All epochs (26/27), unweighted                           | gA= 37.43+/-0.35 | gB= 34.22+/-0.27 | dG=+3.22+/-0.44 | chi2= 34.3/19
+  bit56=0 (12/13), fixed full-sample shape (v1)            | gA= 37.38+/-0.53 | gB= 34.15+/-0.40 | dG=+3.22+/-0.66 | chi2= 13.3/9
+  bit56=0 (12/13), MC-propagated shape uncert.             | gA= 37.46+/-0.67 | gB= 34.15+/-0.40 | dG=+3.31+/-0.78 | chi2= 13.3/9
+  bit56=0 (12/13), completely FREE 7p fit                  | gA= 36.80+/-1.17 | gB= 34.15+/-0.40 | dG=+2.64+/-1.23 | chi2= 10.9/5
+  bit56=0 & no ambiguity bits (11/13)                      | gA= 36.96+/-0.46 | gB= 34.15+/-0.40 | dG=+2.81+/-0.61 | chi2=  5.2/8
+  Demonstrably clean (bit56=0, no ambig, |AC|>1.8", 9/10)  | gA= 36.91+/-0.52 | gB= 34.27+/-0.44 | dG=+2.64+/-0.68 | chi2=  5.2/6
+  Leave-one-out jackknife on A (26 fits): gamma_A range [37.71, 38.44], median=38.00 km/s
+
+=== 5. MODEL-CONDITIONAL MONTE CARLO BOUND FRACTIONS (N=200,000) ===
+Point-sum M_tot = 2.4907 M_sun | Asymmetric-MC M_tot median = 2.5009 +0.0787/-0.0725 M_sun
+v_esc_proj (point M=2.4907, r=453.75) = 3.1207 km/s | MC median = 3.1272 +/- 0.0477 km/s
+dv_tan (orbital-corrected)            = 2.2144 +/- 0.0231 km/s
+|dvr|_max (z=0)                       = 2.2082 +/- 0.0721 km/s
+  All epochs (26/27), stat only                           | dG=+3.79+/-0.57 | v3D=4.39+/-0.49 | f_bound(z=0)= 0.30% | f_bound(iso)= 0.10%
+  All epochs + 0.5 km/s differential sys floor on dG      | dG=+3.79+/-0.76 | v3D=4.39+/-0.65 | f_bound(z=0)= 1.79% | f_bound(iso)= 0.74%
+  All epochs + 0.5 km/s per-star sys floor (0.707 on dG)  | dG=+3.79+/-0.91 | v3D=4.39+/-0.77 | f_bound(z=0)= 4.02% | f_bound(iso)= 1.87%
+  bit56=0 (12/13), fixed shape (v1)                       | dG=+3.22+/-0.66 | v3D=3.91+/-0.54 | f_bound(z=0)= 6.43% | f_bound(iso)= 2.72%
+  bit56=0 (12/13), MC shape-propagated                    | dG=+3.31+/-0.78 | v3D=3.99+/-0.64 | f_bound(z=0)= 7.96% | f_bound(iso)= 3.62%
+  bit56=0 (12/13), MC shape-prop + 0.5 km/s diff sys      | dG=+3.31+/-0.93 | v3D=3.98+/-0.75 | f_bound(z=0)=11.79% | f_bound(iso)= 5.98%
+  bit56=0 (12/13), completely FREE 7p fit                 | dG=+2.64+/-1.23 | v3D=3.45+/-0.88 | f_bound(z=0)=36.28% | f_bound(iso)=22.61%
+  Demonstrably clean (bit56=0, no ambig, |AC|>1.8", 9/10) | dG=+2.64+/-0.68 | v3D=3.44+/-0.51 | f_bound(z=0)=26.43% | f_bound(iso)=13.08%
+
+=== 6. EXACT 2MASS PSC RELATIVE ASTROMETRY UNCERTAINTY ===
+  2MASS (1998.748) dRA*(B-A) = +1.5298 +/- 0.1414", dDec(B-A) = -3.1320 +/- 0.0849"
+  2MASS->Gaia DR4 (18.752 yr) relative PM (B-A):
+    dpmRA* = -3.47 +/- 7.54 mas/yr (Gaia DR4 = -3.53 +/- 0.04 mas/yr)
+    dpmDec = +0.40 +/- 4.53 mas/yr (Gaia DR4 = +0.43 +/- 0.01 mas/yr)
+  Conclusion: 2MASS relative-PM precision (7.54 mas/yr ~ 4.70 km/s) is >2x larger than the signal (3.53 mas/yr); consistent with Gaia DR4 but NOT an independent high-precision confirmation of Delta_v_tan.
